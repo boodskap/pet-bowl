@@ -1,0 +1,16 @@
+partdown 3
+part "Steel strip" {
+  use base = part("base.part")
+  material "Mild steel" (density: 7850 kg/m3, modulus: 200 GPa, yield: 235 MPa)
+  color "#8d949a"
+  made by saw then drill
+  or made by saw then drill, material "304 stainless"
+  // Stock size, 25 mm wide and 5 mm thick
+  sketch plan on xy { outline = rect(100 mm, 25 mm, center: [-28 mm, 0]) }
+  strip = extrude(plan, base.strip_t)
+  // Two M5 screws with flat heads, from below into the load cell's threads
+  cell_screws = hole(strip.bottom, at: [[-63.5 mm, 0], [-48.5 mm, 0]], d: 5.5 mm, countersink_d: 11 mm)
+  // The screws of the two middle feet hold it to the base
+  foot_screws = hole(strip.bottom, at: [[-74 mm, 0], [17 mm, 0]], d: 3.6 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

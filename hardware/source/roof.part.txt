@@ -1,0 +1,37 @@
+partdown 3
+part "Battery bay roof" {
+  use base = part("base.part")
+  material "PETG"
+  color "#5f9ea8"
+  made by print(walls: 4, infill: 100)
+  or made by print(walls: 4, infill: 100), material "ASA" (density: 1070 kg/m3)
+  // rough: contact sizes come from a seller's page. Measure yours and set them here. The pack's cover follows.
+  param contact_l = 15.4 mm in 6..22 mm "Contact block length"
+  param contact_w = 4.6 mm in 3..8 mm "Contact block width"
+  let under = 26.6 mm
+
+  // Closes the battery bay toward the electronics
+  sketch plan on xy(under) { outline = rect(104.2 mm, 44 mm, center: [-1.7 mm, 38.4 mm], corner: 2 mm) }
+  // As high as the stops in the base, so that it catches the top too
+  plate = extrude(plan, base.top_under - base.rim_gap - under)
+  screws = hole(plate.top, at: [[-50.5 mm, 20 mm], [-50.5 mm, 56.8 mm], [41 mm, 20 mm], [41 mm, 56.8 mm]], d: 2.8 mm, countersink_d: 5 mm)
+  // Bars that the pack rests against
+  sketch bars_plan on plate.bottom {
+    a = rect(2 mm, 24 mm, center: [5 mm, -38.4 mm])
+    b = rect(2 mm, 24 mm, center: [-22 mm, -38.4 mm])
+    c = rect(2 mm, 24 mm, center: [29.5 mm, -38.4 mm])
+  }
+  bars = extrude(bars_plan, 6 mm)
+  // Tower that this half of the magnetic contacts is glued into
+  sketch tower_plan on plate.bottom { block = rect(contact_l + 4 mm, contact_w + 4 mm, center: [-35 mm, -42 mm]) }
+  tower = extrude(tower_plan, 5.6 mm)
+  sketch socket_plan on tower.bottom { socket = rect(contact_l, contact_w, center: [-35 mm, -42 mm]) }
+  socket = cut(socket_plan, depth: 5.6 mm)
+  // Way out for its two wires, to be filled with silicone, and a groove that keeps them below the top
+  sketch way_plan on plate.top { way = rect(6 mm, 3 mm, center: [-35 mm, 42 mm]) }
+  wire_way = cut(way_plan, depth: 5 mm)
+  sketch groove_plan on plate.top { groove = rect(3.4 mm, 27 mm, center: [-35 mm, 29.2 mm]) }
+  groove = cut(groove_plan, depth: 1.4 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(plate.top, at: [-1.7 mm, 38.4 mm])
+}

@@ -1,0 +1,21 @@
+partdown 3
+part "Fit gauge" {
+  material "PETG"
+  made by print(walls: 4, infill: 100)
+  // Openings with the same sizes as in the base and the bay roof. Try your bought parts in it first.
+  sketch plan on xy { outline = rect(74 mm, 44 mm, corner: 3 mm) }
+  plate = extrude(plan, 4 mm)
+  // The load cell and the steel strip, end first, and the magnetic contacts below them
+  sketch slots_plan on plate.top {
+    bar = rect(13.1 mm, 13.1 mm, center: [-26 mm, 11 mm])
+    strip = rect(25.4 mm, 5.4 mm, center: [2 mm, 11 mm])
+    contacts = rect(15.4 mm, 4.6 mm, center: [2 mm, -10 mm])
+    slots = bar + strip + contacts
+  }
+  slots_cut = cut(slots_plan, 4 mm)
+  // The thread of the push button, and the M5 and M4 screws
+  round_holes = hole(plate.top, at: [[26 mm, 11 mm]], d: 7.2 mm)
+  m5 = hole(plate.top, at: [[-26 mm, -10 mm]], d: 5.5 mm)
+  m4 = hole(plate.top, at: [[26 mm, -10 mm]], d: 4.5 mm)
+  frame print_bed = place(plate.bottom, at: [0, 0])
+}

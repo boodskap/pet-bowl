@@ -1,0 +1,13 @@
+partdown 3
+part "Spacer" {
+  use base = part("base.part")
+  material "PETG"
+  color "#5f9ea8"
+  made by print(walls: 4, infill: 100)
+  // Lies between the strip and the load cell's fixed end. Its thickness is the gap under the free end.
+  sketch plan on xy { outline = rect(28 mm, 12.7 mm, center: [-54.5 mm, 0]) }
+  plate = extrude(plan, base.stop_gap)
+  screws = hole(plate.top, at: [[-63.5 mm, 0], [-48.5 mm, 0]], d: 5.5 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(plate.bottom, at: [-54.5 mm, 0])
+}

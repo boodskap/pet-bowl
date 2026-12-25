@@ -1,0 +1,230 @@
+{
+ "model": "model.json",
+ "out": "../../docs/images",
+ "looks": {
+  "base": "white",
+  "top": "white",
+  "roof": "teal",
+  "spacer": "teal",
+  "strip": "steel",
+  "bar": "metal",
+  "rim_feet*": "rubber",
+  "foot_*": "rubber",
+  "pack": "blue",
+  "cover": "teal",
+  "cell": "lipo",
+  "charger": "board",
+  "radio": "xiao_radio",
+  "converter": "board",
+  "button": "red",
+  "plate": "metal",
+  "bowl": "orange"
+ },
+ "cutaway": {
+  "cut": [
+   "base",
+   "top",
+   "plate",
+   "bowl",
+   "floor",
+   "roof",
+   "water",
+   "rim_feet",
+   "foot_*",
+   "button",
+   "converter",
+   "strip"
+  ],
+  "hide": [
+   "charger",
+   "radio"
+  ],
+  "plane": {
+   "axis": "y",
+   "at": 0,
+   "remove": "-"
+  },
+  "view": [
+   0.12,
+   -1,
+   0.24
+  ],
+  "scene": [
+   {
+    "name": "floor",
+    "box": [
+     330,
+     260,
+     8
+    ],
+    "at": [
+     0,
+     0,
+     -4
+    ],
+    "look": "floor"
+   },
+   {
+    "name": "water",
+    "cylinder": [
+     56,
+     26
+    ],
+    "axis": "z",
+    "at": [
+     0,
+     0,
+     68
+    ],
+    "look": "water"
+   }
+  ],
+  "labels": {
+   "bowl": [
+    "Your pet's own bowl",
+    "up to 5 kg when full",
+    "r"
+   ],
+   "plate": [
+    "Steel plate",
+    "catches spills"
+   ],
+   "top": [
+    "Closed top",
+    "a deep skirt sheds water"
+   ],
+   "bar": [
+    "Load cell",
+    "bends a hair and weighs"
+   ],
+   "strip": [
+    "Steel strip",
+    "carries the load"
+   ],
+   "base": [
+    "Base",
+    "no holes on top or sides"
+   ],
+   "foot_b": [
+    "Rubbery feet",
+    "lift it above puddles"
+   ],
+   "water": [
+    "Water or food",
+    "weighed every 30 minutes",
+    "l"
+   ]
+  }
+ },
+ "exploded": {
+  "rows": [
+   [
+    "bowl"
+   ],
+   [
+    "plate"
+   ],
+   [
+    "top"
+   ],
+   [
+    "roof"
+   ],
+   [
+    "bar",
+    "converter",
+    "button",
+    "radio"
+   ],
+   [
+    "spacer"
+   ],
+   [
+    "strip"
+   ],
+   [
+    "base"
+   ],
+   [
+    "cover"
+   ],
+   [
+    "charger",
+    "cell"
+   ],
+   [
+    "pack"
+   ],
+   [
+    "rim_feet",
+    "foot_*"
+   ]
+  ],
+  "labels": {
+   "bowl": [
+    "Your pet's own bowl",
+    "not part of the kit"
+   ],
+   "plate": [
+    "Steel plate",
+    "about 20 cm, with a rim"
+   ],
+   "top": [
+    "Top",
+    "printed, solid PETG"
+   ],
+   "roof": [
+    "Bay roof",
+    "printed, sealed with silicone"
+   ],
+   "bar": [
+    "Load cell",
+    "bar type, 10 kg"
+   ],
+   "converter": [
+    "HX711 board",
+    "reads the load cell"
+   ],
+   "button": [
+    "Push button",
+    "PBS-110, in a sunk well"
+   ],
+   "radio": [
+    "Radio board",
+    "XIAO + Wio-SX1262"
+   ],
+   "spacer": [
+    "Spacer",
+    "printed, 0.6 mm"
+   ],
+   "strip": [
+    "Steel strip",
+    "100 x 25 x 5 mm"
+   ],
+   "base": [
+    "Base",
+    "printed, solid PETG"
+   ],
+   "cover": [
+    "Pack cover",
+    "printed"
+   ],
+   "charger": [
+    "Charger board",
+    "TP4056 with USB-C"
+   ],
+   "cell": [
+    "Battery",
+    "LiPo 103450, 1800 mAh"
+   ],
+   "pack": [
+    "Battery pack",
+    "snaps in from below"
+   ],
+   "rim_feet": [
+    "Feet",
+    "14 pieces, printed in TPU"
+   ]
+  }
+ }
+}

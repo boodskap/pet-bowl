@@ -1,0 +1,125 @@
+partdown 3
+part "Base" {
+  material "PETG"
+  color "#ece9e1"
+  made by print(walls: 5, infill: 100)
+  or made by print(walls: 5, infill: 100), material "ASA" (density: 1070 kg/m3)
+
+  param radius = 103 mm in 100..115 mm "Radius of the base"
+  param floor_t = 3 mm in 2.4..5 mm "Thickness of the floor"
+  param wall = 2.5 mm in 2..4 mm "Thickness of the outer wall"
+  // rough: from sellers' pages. Measure yours, and set it here.
+  param bar_h = 12.7 mm in 12..13.5 mm "Load cell, height"
+  // why: this much room lets the load cell bend while it weighs. The stops take over beyond it.
+  param stop_gap = 0.6 mm in 0.4..1.2 mm "Gap under the load cell's free end, the thickness of the spacer"
+  param rim_gap = 1.2 mm in 0.6..2 mm "Gap under the top, all around"
+  let foot_h = 5 mm
+  let floor_z = foot_h + floor_t
+  // why: plastic alone slowly gave way under a full bowl, by a strength check for five years.
+  // So a steel strip on the floor carries the load cell.
+  param strip_t = 5 mm in 4..8 mm "Steel strip, thickness"
+  let pad_z = floor_z + strip_t + stop_gap
+  let boss_h = 5.5 mm
+  let top_under = pad_z + bar_h + boss_h
+  let bay_top = 26.6 mm
+  // The battery pack sits face down. This is the origin of the pack's own drawing.
+  let ox = -7 mm
+  let oy = 58 mm
+
+  sketch floor_plan on xy(foot_h) { outline = circle(r: radius) }
+  floor = extrude(floor_plan, floor_t)
+  // Wall that stands inside the top's skirt, so that water runs off outside it.
+  // It also catches the rim of the top on overload
+  sketch wall_plan on xy(foot_h) { outline = circle(r: radius) - circle(r: radius - wall) }
+  outer_wall = extrude(wall_plan, top_under - rim_gap - foot_h)
+  // Closed box around the battery pack. Its roof is a part of its own.
+  sketch bay_plan on xy(foot_h) { 
+    box = rect(104.2 mm, 47 mm, center: [-1.7 mm, 38.9 mm], corner: 2 mm)
+    // why: carries the box's front corner to the foot beside it, where a strength check failed
+    buttress = rect(16 mm, 20 mm, center: [48 mm, 8 mm])
+    side_post = circle(d: 10 mm, center: [-58 mm, 21 mm])
+    block = box + buttress + side_post
+  }
+  bay_block = extrude(bay_plan, bay_top - foot_h)
+  // Posts and walls that catch the top when a paw or a foot lands on it. Each post has a foot below.
+  // why: with stops at the rim only, a strength check of the top failed.
+  sketch stops_plan on xy(foot_h) {
+    posts = repeat(circle(d: 14 mm), at: ring(center: [0, 0], d: 188 mm, count: 6)) + repeat(circle(d: 9 mm), at: [[-26 mm, 65.5 mm], [26 mm, 65.5 mm], [-24 mm, -41.6 mm], [24 mm, -41.6 mm], [48 mm, 0]])
+    left = rect(12 mm, 4 mm, center: [-88 mm, 0])
+    right = rect(68 mm, 4 mm, center: [60 mm, 0])
+    back = repeat(rect(4 mm, 22 mm), at: [[-47 mm, 72 mm], [47 mm, 72 mm]])
+    front = stroke([[-9 mm, -15.6 mm], [-47 mm, -81.4 mm]], width: 4 mm) + stroke([[9 mm, -15.6 mm], [47 mm, -81.4 mm]], width: 4 mm)
+    outline = posts + left + right + back + front
+  }
+  stops = extrude(stops_plan, top_under - rim_gap - foot_h)
+  // Opening for the battery pack
+  sketch opening_plan on xy(foot_h) { bay = rect(78.8 mm, 39.2 mm, center: [ox, oy - 19.6 mm], corner: 3 mm) }
+  opening = cut(opening_plan, depth: 40 mm, from: -30 mm)
+  // Hinge end: room to tip the pack, and two slots for its tabs
+  sketch tip_plan on xy(14.5 mm) { room = rect(6 mm, 39.2 mm, center: [ox - 41.4 mm, oy - 19.6 mm]) }
+  tip_room = cut(tip_plan, depth: 12 mm)
+  sketch slots_plan on yz(ox - 38 mm) {
+    a = rect(9 mm, 3.2 mm, center: [oy - 10 mm, 18.2 mm])
+    b = rect(9 mm, 3.2 mm, center: [oy - 29 mm, 18.2 mm])
+  }
+  hinge_slots = cut(slots_plan, depth: 4.6 mm)
+  // Latch end: recess for a finger, and a slot for the catch
+  sketch finger_plan on xy(12.6 mm) { finger = rect(18 mm, 22 mm, center: [ox + 47 mm, oy - 15.5 mm], corner: 5 mm) }
+  finger_room = cut(finger_plan, depth: 10 mm)
+  sketch catch_plan on yz(ox + 42.6 mm) { catch = rect(12.5 mm, 3.8 mm, center: [oy - 15 mm, 17.7 mm]) }
+  catch_slot = cut(catch_plan, depth: 4 mm)
+  // Bevels on both ends that guide the pack in
+  sketch lead_plan on xz(-30 mm) { bevel = polygon([[ox + 39 mm, 13.8 mm], [ox + 39.4 mm, 13.8 mm], [ox + 40.7 mm, 12.5 mm], [ox + 39 mm, 12.5 mm]]) }
+  lead_in = cut(lead_plan, depth: 25 mm)
+  // Screws of the bay's roof
+  roof_pilots = hole(bay_block.top, at: [[-50.5 mm, 20 mm], [-50.5 mm, 56.8 mm], [41 mm, 20 mm], [41 mm, 56.8 mm]], d: 2.1 mm, depth: 9 mm)
+
+  // Ways for the wires through the walls.
+  // why: half way up, because openings at the floor made the walls far weaker
+  sketch ways_plan on xz(24 mm) { ways = repeat(rect(9 mm, 5 mm, corner: 2 mm), at: [[-13.8 mm, 18 mm], [13.8 mm, 18 mm]]) }
+  wire_ways = cut(ways_plan, both: true, depth: 8 mm)
+  // One screw for each foot
+  foot_pilots = hole(floor.bottom, at: ring(center: [0, 0], d: 188 mm, count: 6), d: 2.5 mm, depth: 10 mm)
+  // These two go on through the steel strip, and get a nut
+  strip_holes = hole(floor.bottom, at: [[-74 mm, 0], [17 mm, 0]], d: 3.4 mm)
+  post_pilots = hole(floor.bottom, at: [[-26 mm, -65.5 mm], [26 mm, -65.5 mm], [-58 mm, -21 mm], [-24 mm, 41.6 mm], [24 mm, 41.6 mm], [48 mm, 0]], d: 2.5 mm, depth: 10 mm)
+
+  // Sunk place for the push button, clear of the floor
+  sketch well_plan on xy(foot_h) { well = circle(d: 23 mm, center: [-53 mm, -44 mm]) }
+  button_well = extrude(well_plan, 9.4 mm)
+  sketch dip_plan on xy(foot_h) { dip = circle(d: 18 mm, center: [-53 mm, -44 mm]) }
+  button_dip = cut(dip_plan, depth: 7 mm, from: -7 mm)
+  sketch thread_plan on xy(foot_h + 20 mm) { thread = circle(d: 7.2 mm, center: [-53 mm, -44 mm]) }
+  button_hole = cut(thread_plan, depth: 20 mm)
+
+  // Two low ribs that keep the steel strip straight
+  sketch guides_plan on xy(foot_h) { guides = repeat(rect(60 mm, 2 mm), at: [[-27 mm, 13.8 mm], [-27 mm, -13.8 mm]]) }
+  guides = extrude(guides_plan, 5 mm)
+
+  // Thin spot that the controller's light shines through, with two rails that the radio lies on
+  sketch window_plan on xy(floor_z) { window = rect(14 mm, 14 mm, center: [53 mm, -38 mm], corner: 2 mm) }
+  light_window = cut(window_plan, depth: floor_t - 0.8 mm)
+  sketch rails_plan on xy(foot_h + 1 mm) {
+    a = rect(24 mm, 2 mm, center: [53 mm, -28.6 mm])
+    b = rect(24 mm, 2 mm, center: [53 mm, -47.4 mm])
+  }
+  rails = extrude(rails_plan, 5 mm)
+
+  frame pack_home = place(origin: [ox, oy, 28.6 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame strip_seat = place(origin: [0, 0, floor_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame bar_seat = place(origin: [-28.5 mm, 0, pad_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame radio_seat = place(origin: [53 mm, -38 mm, 11 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame converter_seat = place(origin: [0, -50 mm, floor_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame button_seat = place(origin: [-53 mm, -44 mm, 12 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame rim_feet = spin(place(origin: [94 mm, 0, foot_h], z: [0, 0, -1], x: [1, 0, 0]), count: 6, about: z)
+  frame seat_a = place(origin: [-74 mm, 0, foot_h], z: [0, 0, -1], x: [1, 0, 0])
+  frame seat_b = place(origin: [17 mm, 0, foot_h], z: [0, 0, -1], x: [1, 0, 0])
+  frame seat_c = place(origin: [-58 mm, 21 mm, foot_h], z: [0, 0, -1], x: [1, 0, 0])
+  frame seat_d = place(origin: [48 mm, 0 mm, foot_h], z: [0, 0, -1], x: [1, 0, 0])
+  frame seat_e = place(origin: [-26 mm, 65.5 mm, foot_h], z: [0, 0, -1], x: [1, 0, 0])
+  frame seat_f = place(origin: [26 mm, 65.5 mm, foot_h], z: [0, 0, -1], x: [1, 0, 0])
+  frame seat_g = place(origin: [-24 mm, -41.6 mm, foot_h], z: [0, 0, -1], x: [1, 0, 0])
+  frame seat_h = place(origin: [24 mm, -41.6 mm, foot_h], z: [0, 0, -1], x: [1, 0, 0])
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(floor.bottom, at: [0, 0])
+}

@@ -1,0 +1,16 @@
+partdown 3
+part "Load cell" {
+  use base = part("base.part")
+  bought
+  designation "10 kg bar load cell, 80 x 12.7 x 12.7 mm, M4 and M5 holes"
+  mass 30 g
+  color "#a7adb3"
+  // rough: outline only, from sellers' stated sizes. The holes are threaded.
+  sketch plan on xy { outline = rect(80 mm, 12.7 mm) }
+  bar = extrude(plan, base.bar_h)
+  sketch window_plan on xz { eyes = circle(d: 8.6 mm, center: [-5 mm, base.bar_h / 2]) + circle(d: 8.6 mm, center: [5 mm, base.bar_h / 2]) + rect(10 mm, 4 mm, center: [0, base.bar_h / 2]) }
+  window = cut(window_plan)
+  fixed_holes = hole(bar.bottom, at: [[-35 mm, 0], [-20 mm, 0]], d: 5 mm)
+  free_holes = hole(bar.top, at: [[20 mm, 0], [35 mm, 0]], d: 4 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

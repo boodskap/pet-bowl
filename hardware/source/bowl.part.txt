@@ -1,0 +1,10 @@
+partdown 3
+part "Bowl" {
+  bought
+  designation "The pet's own bowl"
+  material "304 stainless"
+  color "#d7dbde"
+  sketch half on xz { side = polygon([[0, 3 mm], [62 mm, 3 mm], [64 mm, 0], [78 mm, 0], [66 mm, 48 mm], [70 mm, 49 mm], [70 mm, 50 mm], [64 mm, 50 mm], [58 mm, 8 mm], [0, 5 mm]]) }
+  bowl = revolve(half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

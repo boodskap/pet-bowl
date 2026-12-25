@@ -1,0 +1,13 @@
+partdown 3
+part "Foot" {
+  material "TPU 95A" (density: 1210 kg/m3)
+  color "#3f4a52"
+  made by print(walls: 4, infill: 100)
+  sketch plan on xy { disc = circle(d: 13 mm) }
+  disc = extrude(plan, 5 mm)
+  // The head of an M3 screw lies deep enough not to scratch the floor
+  screw = hole(disc.top, at: [0, 0], d: 3.4 mm, counterbore_d: 6.6 mm, counterbore_depth: 3 mm)
+  soft_edge = chamfer(edges(disc.top, disc.sides), 0.6 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(disc.bottom, at: [0, 0])
+}

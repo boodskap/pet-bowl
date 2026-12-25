@@ -1,0 +1,12 @@
+partdown 3
+part "Steel plate" {
+  bought
+  designation "Stainless steel plate with a rim, about 200 mm across"
+  material "304 stainless"
+  color "#c9ced2"
+  // rough: any flat plate that is no wider than the scale
+  sketch half on xz { side = polygon([[0, 0], [88 mm, 0], [99 mm, 14 mm], [100 mm, 14 mm], [100 mm, 14.8 mm], [98.4 mm, 14.8 mm], [87.5 mm, 0.8 mm], [0, 0.8 mm]]) }
+  dish = revolve(half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame bowl_seat = place(origin: [0, 0, 0.8 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

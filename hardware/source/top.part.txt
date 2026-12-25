@@ -1,0 +1,32 @@
+partdown 3
+part "Top" {
+  use base = part("base.part")
+  material "PETG"
+  color "#ece9e1"
+  made by print(walls: 5, infill: 100)
+  or made by print(walls: 5, infill: 100), material "ASA" (density: 1070 kg/m3)
+  // why: thinner tops, also with ribs, failed a strength check with a person standing on them
+  param skin = 10 mm in 6..12 mm "Thickness of the top"
+  param skirt = 3 mm in 2.4..5 mm "Thickness of the skirt"
+  param play = 2 mm in 1.5..4 mm "Gap between skirt and base"
+  let under = base.top_under
+  let outer = base.radius + play + skirt
+
+  // Closed top. It lies on the print bed.
+  sketch disc_plan on xy(under) { outline = circle(r: outer) }
+  disc = extrude(disc_plan, skin)
+  // Deep skirt that leads spilled water down past the base
+  sketch skirt_plan on xy(10 mm) { ring = circle(r: outer) - circle(r: outer - skirt) }
+  skirt_ring = extrude(skirt_plan, under - 10 mm)
+  // Block that rests on the load cell's free end
+  sketch block_plan on xy(under) { block = rect(27 mm, 16 mm, center: [-1 mm, 0], corner: 2 mm) }
+  block = extrude(block_plan, base.boss_h, down: true)
+  block_root = fillet(edges(disc.bottom, block, concave), 2 mm)
+  skirt_root = fillet(edges(disc.bottom, skirt_ring, concave), 3 mm)
+  // Two M4 screws into the load cell, each with a washer, their heads sunk in and covered with silicone
+  cell_screws = hole(disc.top, at: [[-8.5 mm, 0], [6.5 mm, 0]], d: 4.5 mm, counterbore_d: 10 mm, counterbore_depth: 4.6 mm)
+  soft_edge = fillet(edges(disc.top, disc.sides), 2 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame plate_seat = place(origin: [0, 0, under + skin], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(disc.top, at: [0, 0])
+}
