@@ -31,7 +31,7 @@ flowchart LR
 
 ## Contents
 
-[How it fits together](#how-it-fits-together) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly) · [Setting it up](#setting-it-up) · [LoRaWAN](#using-a-lorawan-gateway) · [Battery life](#battery-life) · [Limits and cautions](#limits-and-cautions) · [To make this a product](#to-make-this-a-product)
+[How it fits together](#how-it-fits-together) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Circuit board](#circuit-board) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly) · [Setting it up](#setting-it-up) · [LoRaWAN](#using-a-lorawan-gateway) · [Battery life](#battery-life) · [Limits and cautions](#limits-and-cautions) · [To make this a product](#to-make-this-a-product)
 
 ## How it fits together
 
@@ -39,7 +39,7 @@ flowchart LR
 
 ![Exploded view of the scale with every part named](docs/images/exploded.png)
 
-The pictures are drawn from the 3D model. Small details on the bought boards are simplified, and the wires, screws, antenna and magnetic contacts are left out.
+The pictures are drawn from the 3D model and show the wired version, without the [circuit board](#circuit-board). Small details on the bought boards are simplified, and the wires, screws, antenna and magnetic contacts are left out.
 
 The top hangs on the free end of the load cell and touches nothing else. If somebody steps on it, it goes down 1.2 mm and rests on the walls and posts of the base, so the load cell is not bent further.
 
@@ -59,7 +59,7 @@ About **₹2,400** for the electronics and the battery, plus about ₹1,260 for 
 | Stainless steel plate with a rim, about 20 cm across and flat in the middle | 1 | 100 (est.) |
 | Mild or stainless steel strip, 100 × 25 × 5 mm, with four holes | 1 | 60 (est.) |
 | PETG filament, about 850 g, and 10 g of TPU 95A | | 900 (est.) |
-| Screws: M5 × 16 countersunk (2); M4 × 20 pan head with washers (2); M3 × 16 with nuts (2); M3 × 10 pan head (12); M3 × 12 countersunk (1); M2.5 × 10 countersunk (4); M2.5 × 8 pan head (3) | | 100 (est.) |
+| Screws: M5 × 16 countersunk (2); M4 × 20 pan head with washers (2); M3 × 16 with nuts (2); M3 × 10 pan head (14); M3 × 12 countersunk (1); M2.5 × 10 countersunk (4); M2.5 × 8 pan head (3); M2 × 6 pan head (3, for the circuit board) | | 100 (est.) |
 | Food-safe neutral-cure silicone, heat-shrink | | 100 (est.) |
 
 You also need a soldering iron, a multimeter, and a drill for the steel strip.
@@ -75,7 +75,7 @@ You also need a soldering iron, a multimeter, and a drill for the steel strip.
 | `bay_roof`, `spacer`, `pack_lock` | 1 each | PETG, 4 walls, 100% infill |
 | `pack_shell` | 1 | PETG, 4 walls, 30% infill |
 | `pack_cover` | 1 | PETG, 4 walls, 60% infill |
-| `foot_print_14` | 14 | TPU 95A, solid |
+| `foot_print_16` | 16 | TPU 95A, solid |
 
 0.4 mm nozzle, 0.2 mm layers. Do not use PLA: it slowly gives way under a constant load. The STL files already lie the right way up. The 3MF files hold all parts except the gauge on plates for a 256 mm bed, with these settings.
 
@@ -107,6 +107,42 @@ Also as [a PDF](docs/wiring.pdf) for printing.
 - Before you glue the magnetic contacts, check that plus meets plus and that the halves attract each other.
 - The BAT pads are under the XIAO. Solder them before the radio board covers them.
 
+## Circuit board
+
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
+The board replaces the wiring above and the HX711 board, because the HX711 chip sits on it. The radio boards are the same bought ones, and the program does not change. The pictures of the radio boards are simplified.
+
+> [!IMPORTANT]
+> This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it.
+
+**Files:** [`hardware/pcb`](hardware/pcb) is a KiCad 9 project. [`fabrication`](hardware/pcb/fabrication) holds the Gerber files for the board maker, the parts list, the placement file, the [schematic](hardware/pcb/fabrication/pet_bowl_schematic.pdf), the assembly drawing and the reports of the rule checks.
+
+**To order:** 2 layers, 1.6 mm thick, 78 × 27 mm, lead-free finish. Fill in the shop's part numbers yourself, and look at the maker's preview for each part's direction. You solder the sockets and the two radio boards by hand.
+
+**Check first:** the HX711 circuit follows the usual one of the bought boards. We could not open the maker's data sheet, so compare the two, and the pin order of the SS8550 you buy (1 B, 2 E, 3 C). Measure your radio kit too: the height of its sockets (8.5 mm) and the thickness of its boards (1.2 mm) are our estimates.
+
+| Plug | For |
+|---|---|
+| J1, JST PH, 2 pins | Battery contacts in the bay roof, + and − |
+| J2, JST XH, 4 pins | Load cell: E+ red, E− black, A− white, A+ green |
+| J3, JST XH, 2 pins | Push button |
+
+**Put it together**
+
+1. Solder the small parts, or have the board maker do it. Then solder the sockets.
+2. Solder a short stiff wire to each BAT pad under the XIAO, standing straight down. Put the XIAO on with the wires through the two inner holes. Check that they touch nothing else, solder the 14 pins and then the two wires, and cut them to 2 mm or less.
+3. Solder two 1 × 7 pin rows for the LoRa board. Plug it on **face down, with its button at the end marked BUTTON**. The wrong way round puts the supply on the wrong pins. Fit the antenna.
+4. Before the battery goes near it, check with a meter that BAT+ and GND, 3V3 and GND, and 5V and GND are not joined.
+5. Power it from USB only at first, and load the program. The USB socket can't be reached once the board is in the base.
+6. Lead the load cell's and the button's wires through the opening in the left back wall before you put their plugs on, and the battery contacts' wires along the groove in the bay roof to the back. The antenna goes out through the opening in the right back wall, along the outer wall.
+7. Check the polarity of the battery plug with a meter. Push the plugs in with USB off. The board has a transistor against a swapped battery, but do not rely on it.
+8. Turn the board over, so that **its parts face the floor**, and screw it onto the three posts at the back of the base with M2 × 6 screws. The XIAO's light then shines down the small shaft and through the thin window.
+
+**What differs from the wired version:** D0 has no resistor from the LoRa board, so no pin is cut here. The load cell gets a steady 3.1 V in place of what the bought HX711 board gives. The base has places for both versions, and the same printed parts fit.
+
 ## Loading the firmware
 
 The program loads from the Arduino IDE over USB-C, before you screw the top on. **Fit the antenna before you power the radio.**
@@ -123,8 +159,8 @@ The program loads from the Arduino IDE over USB-C, before you screw the top on. 
 1. Test the electronics on the table first.
 2. Lay the spacer on the steel strip, over the two 5.5 mm holes. Screw the load cell's **M5 end** onto it with the two M5 × 16 screws from below. The arrow on many cells points down at the free end. There is now a 0.6 mm gap under the free end: keep it clean, because the scale can't weigh if anything is stuck there.
 3. Set the strip into the base. Two feet hold it: push an M3 × 16 screw through each foot, the floor and the strip, and put on the nuts.
-4. Screw on the other twelve feet with the M3 × 10 screws.
-5. Fix the button in its well with a ring of silicone under its edge. Press the radio into its place with the XIAO facing the thin window in the floor, and the HX711 board beside it. Fix both with dabs of silicone. Bend the button's lugs flat.
+4. Screw on the other fourteen feet with the M3 × 10 screws.
+5. For the wired version. With the circuit board, see [its own steps](#circuit-board). Fix the button in its well with a ring of silicone under its edge. Press the radio into its place with the XIAO facing the thin window in the floor, and the HX711 board beside it. Fix both with dabs of silicone. Bend the button's lugs flat.
 6. Run the antenna along the inside of the outer wall, away from the steel strip. Lead the wires through the openings in the walls, and fix them low, so that they do not touch the load cell or the top.
 7. Glue one half of the magnetic contacts into the bay roof and solder its two wires. Lay a bead of silicone on the edge of the battery bay, and screw the roof on with the four M2.5 × 10 screws. This seal keeps water in the bay away from the electronics.
 8. Build the battery pack: cell, charger board and contacts in the shell, then the cover with three screws. **Before you snap it in,** measure at its contacts that plus and minus are where the bay expects them. Then turn the lock bar over the corner of the pack and tighten its M3 × 12 screw, so that the bar no longer turns.
@@ -199,7 +235,7 @@ Our estimate is **about a year, and perhaps 20 months at best** from one charge,
 - Test it with real dogs' and cats' bites, paws and claws, with drops, and with thousands of steps on the edge.
 - Use a load cell with a data sheet, correct for temperature, and coat its joints against water.
 - Give the battery bay a proper door with a captive screw. The lock bar here is only a small printed part.
-- Use one circuit board in place of the XIAO, the HX711 board and the charger board, and a rated connector in place of the magnetic contacts.
+- Take the next step from the circuit board: one board with its own certified radio module and the charger, and a rated connector in place of the magnetic contacts.
 - Learn one pet's habits, and say so when it eats or drinks much less than usual. This needs trials with vets before anybody relies on it.
 - Give each unit its own key at the factory. One shared `LINK_KEY` is only for a prototype. Add an update over the radio.
 
@@ -218,6 +254,7 @@ Our estimate is **about a year, and perhaps 20 months at best** from one charge,
 | [`firmware/pet_bowl`](firmware/pet_bowl) | The program. `pet_bowl.ino`, `container_math.h` and `load_cells.h` are about the scale. `sensor_node.h` and `sensor_link.h` are shared with other sensor products and come from the [receiver's repository](https://github.com/boodskap/lora-receiver) |
 | [`lorawan`](lorawan) | Payload formatter for The Things Stack and ChirpStack |
 | [`hardware`](hardware) | STL, 3MF, STEP and source files, with the strength tests (`*.test.txt`) |
+| [`hardware/pcb`](hardware/pcb) | Circuit board: KiCad project, order files and pictures |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
 

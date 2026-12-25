@@ -30,7 +30,7 @@ part "Battery bay roof" {
   // Way out for its two wires, to be filled with silicone, and a groove that keeps them below the top
   sketch way_plan on plate.top { way = rect(6 mm, 3 mm, center: [-35 mm, 42 mm]) }
   wire_way = cut(way_plan, depth: 5 mm)
-  sketch groove_plan on plate.top { groove = rect(3.4 mm, 27 mm, center: [-35 mm, 29.2 mm]) }
+  sketch groove_plan on plate.top { groove = rect(3.4 mm, 46 mm, center: [-35 mm, 38.4 mm]) }
   groove = cut(groove_plan, depth: 1.4 mm)
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
   frame print_bed = place(plate.top, at: [-1.7 mm, 38.4 mm])

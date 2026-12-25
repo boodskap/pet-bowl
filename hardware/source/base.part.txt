@@ -22,6 +22,7 @@ part "Base" {
   let boss_h = 5.5 mm
   let top_under = pad_z + bar_h + boss_h
   let bay_top = 26.6 mm
+  let board_z = 24 mm
   // The battery pack sits face down. This is the origin of the pack's own drawing.
   let ox = -7 mm
   let oy = 58 mm
@@ -44,7 +45,7 @@ part "Base" {
   // Posts and walls that catch the top when a paw or a foot lands on it. Each post has a foot below.
   // why: with stops at the rim only, a strength check of the top failed.
   sketch stops_plan on xy(foot_h) {
-    posts = repeat(circle(d: 14 mm), at: ring(center: [0, 0], d: 188 mm, count: 6)) + repeat(circle(d: 9 mm), at: [[-26 mm, 65.5 mm], [26 mm, 65.5 mm], [-24 mm, -41.6 mm], [24 mm, -41.6 mm], [48 mm, 0]])
+    posts = repeat(circle(d: 14 mm), at: ring(center: [0, 0], d: 188 mm, count: 6)) + repeat(circle(d: 9 mm), at: [[-26 mm, 65.5 mm], [26 mm, 65.5 mm], [-24 mm, -41.6 mm], [24 mm, -41.6 mm], [48 mm, 0], [-47 mm, 65.5 mm], [47 mm, 65.5 mm]])
     left = rect(12 mm, 4 mm, center: [-88 mm, 0])
     right = rect(68 mm, 4 mm, center: [60 mm, 0])
     back = repeat(rect(4 mm, 22 mm), at: [[-47 mm, 72 mm], [47 mm, 72 mm]])
@@ -78,11 +79,24 @@ part "Base" {
   // why: half way up, because openings at the floor made the walls far weaker
   sketch ways_plan on xz(24 mm) { ways = repeat(rect(9 mm, 5 mm, corner: 2 mm), at: [[-13.8 mm, 18 mm], [13.8 mm, 18 mm]]) }
   wire_ways = cut(ways_plan, both: true, depth: 8 mm)
+  // Ways into the space at the back, for the wires of the load cell and the button (left), and for the antenna (right)
+  sketch back_ways_plan on yz { ways = rect(4 mm, 7 mm, center: [72.2 mm, 18 mm], corner: 1.9 mm) }
+  back_ways = cut(back_ways_plan, both: true, depth: 102 mm)
+  // Posts that the circuit board is screwed onto, parts down. It takes the place of the hand wiring.
+  let board_at = [[-36.6 mm, 73 mm], [36.6 mm, 73 mm], [21.5 mm, 87.6 mm]]
+  sketch board_posts_plan on xy(foot_h) { posts = repeat(circle(d: 5 mm), at: board_at) }
+  board_posts = extrude(board_posts_plan, board_z - foot_h)
+  board_pilots = hole(board_posts.top, at: board_at, d: 1.7 mm, depth: 8 mm)
+  // Thin spot below the light of the board's controller, with a shaft that leads the light down
+  sketch shaft_plan on xy(foot_h) { shaft = rect(17 mm, 11 mm, center: [-9.3 mm, 68.4 mm]) - rect(14.6 mm, 8.6 mm, center: [-9.3 mm, 68.4 mm]) }
+  light_shaft = extrude(shaft_plan, 10 mm)
+  sketch back_window_plan on xy(floor_z) { window = rect(14.6 mm, 8.6 mm, center: [-9.3 mm, 68.4 mm]) }
+  back_window = cut(back_window_plan, depth: floor_t - 0.8 mm)
   // One screw for each foot
   foot_pilots = hole(floor.bottom, at: ring(center: [0, 0], d: 188 mm, count: 6), d: 2.5 mm, depth: 10 mm)
   // These two go on through the steel strip, and get a nut
   strip_holes = hole(floor.bottom, at: [[-74 mm, 0], [17 mm, 0]], d: 3.4 mm)
-  post_pilots = hole(floor.bottom, at: [[-26 mm, -65.5 mm], [26 mm, -65.5 mm], [-58 mm, -21 mm], [-24 mm, 41.6 mm], [24 mm, 41.6 mm], [48 mm, 0]], d: 2.5 mm, depth: 10 mm)
+  post_pilots = hole(floor.bottom, at: [[-26 mm, -65.5 mm], [26 mm, -65.5 mm], [-58 mm, -21 mm], [-24 mm, 41.6 mm], [24 mm, 41.6 mm], [48 mm, 0], [-47 mm, -65.5 mm], [47 mm, -65.5 mm]], d: 2.5 mm, depth: 10 mm)
 
   // Screw of the bar that locks the battery pack in
   lock_pilot = hole(floor.bottom, at: [[39 mm, -24.5 mm]], d: 2.6 mm, depth: 10 mm)
@@ -124,6 +138,8 @@ part "Base" {
   frame seat_f = place(origin: [26 mm, 65.5 mm, foot_h], z: [0, 0, -1], x: [1, 0, 0])
   frame seat_g = place(origin: [-24 mm, -41.6 mm, foot_h], z: [0, 0, -1], x: [1, 0, 0])
   frame seat_h = place(origin: [24 mm, -41.6 mm, foot_h], z: [0, 0, -1], x: [1, 0, 0])
+  frame seat_i = place(origin: [-47 mm, 65.5 mm, foot_h], z: [0, 0, -1], x: [1, 0, 0])
+  frame seat_j = place(origin: [47 mm, 65.5 mm, foot_h], z: [0, 0, -1], x: [1, 0, 0])
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
   frame print_bed = place(floor.bottom, at: [0, 0])
 }
