@@ -18,7 +18,8 @@
   "converter": "board",
   "button": "red",
   "plate": "metal",
-  "bowl": "orange"
+  "bowl": "orange",
+  "lock": "teal"
  },
  "cutaway": {
   "cut": [
@@ -37,7 +38,8 @@
   ],
   "hide": [
    "charger",
-   "radio"
+   "radio",
+   "lock"
   ],
   "plane": {
    "axis": "y",
@@ -156,6 +158,9 @@
     "pack"
    ],
    [
+    "lock"
+   ],
+   [
     "rim_feet",
     "foot_*"
    ]
@@ -224,6 +229,10 @@
    "rim_feet": [
     "Feet",
     "14 pieces, printed in TPU"
+   ],
+   "lock": [
+    "Pack lock",
+    "printed, needs a screwdriver"
    ]
   }
  }

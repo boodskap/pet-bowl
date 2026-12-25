@@ -59,14 +59,14 @@ part "Base" {
   sketch tip_plan on xy(14.5 mm) { room = rect(6 mm, 39.2 mm, center: [ox - 41.4 mm, oy - 19.6 mm]) }
   tip_room = cut(tip_plan, depth: 12 mm)
   sketch slots_plan on yz(ox - 38 mm) {
-    a = rect(9 mm, 3.2 mm, center: [oy - 10 mm, 18.2 mm])
-    b = rect(9 mm, 3.2 mm, center: [oy - 29 mm, 18.2 mm])
+    a = rect(9 mm, 3.2 mm, center: [oy - 10 mm, 18.2 mm], corner: 0.8 mm)
+    b = rect(9 mm, 3.2 mm, center: [oy - 29 mm, 18.2 mm], corner: 0.8 mm)
   }
   hinge_slots = cut(slots_plan, depth: 4.6 mm)
   // Latch end: recess for a finger, and a slot for the catch
   sketch finger_plan on xy(12.6 mm) { finger = rect(18 mm, 22 mm, center: [ox + 47 mm, oy - 15.5 mm], corner: 5 mm) }
   finger_room = cut(finger_plan, depth: 10 mm)
-  sketch catch_plan on yz(ox + 42.6 mm) { catch = rect(12.5 mm, 3.8 mm, center: [oy - 15 mm, 17.7 mm]) }
+  sketch catch_plan on yz(ox + 42.6 mm) { catch = rect(12.5 mm, 3.8 mm, center: [oy - 15 mm, 17.7 mm], corner: 0.8 mm) }
   catch_slot = cut(catch_plan, depth: 4 mm)
   // Bevels on both ends that guide the pack in
   sketch lead_plan on xz(-30 mm) { bevel = polygon([[ox + 39 mm, 13.8 mm], [ox + 39.4 mm, 13.8 mm], [ox + 40.7 mm, 12.5 mm], [ox + 39 mm, 12.5 mm]]) }
@@ -83,6 +83,9 @@ part "Base" {
   // These two go on through the steel strip, and get a nut
   strip_holes = hole(floor.bottom, at: [[-74 mm, 0], [17 mm, 0]], d: 3.4 mm)
   post_pilots = hole(floor.bottom, at: [[-26 mm, -65.5 mm], [26 mm, -65.5 mm], [-58 mm, -21 mm], [-24 mm, 41.6 mm], [24 mm, 41.6 mm], [48 mm, 0]], d: 2.5 mm, depth: 10 mm)
+
+  // Screw of the bar that locks the battery pack in
+  lock_pilot = hole(floor.bottom, at: [[39 mm, -24.5 mm]], d: 2.6 mm, depth: 10 mm)
 
   // Sunk place for the push button, clear of the floor
   sketch well_plan on xy(foot_h) { well = circle(d: 23 mm, center: [-53 mm, -44 mm]) }
@@ -111,6 +114,7 @@ part "Base" {
   frame radio_seat = place(origin: [53 mm, -38 mm, 11 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame converter_seat = place(origin: [0, -50 mm, floor_z], z: [0, 0, 1], x: [1, 0, 0])
   frame button_seat = place(origin: [-53 mm, -44 mm, 12 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame lock_seat = place(origin: [39 mm, 24.5 mm, foot_h], z: [0, 0, -1], x: [1, 0, 0])
   frame rim_feet = spin(place(origin: [94 mm, 0, foot_h], z: [0, 0, -1], x: [1, 0, 0]), count: 6, about: z)
   frame seat_a = place(origin: [-74 mm, 0, foot_h], z: [0, 0, -1], x: [1, 0, 0])
   frame seat_b = place(origin: [17 mm, 0, foot_h], z: [0, 0, -1], x: [1, 0, 0])

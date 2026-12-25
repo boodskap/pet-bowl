@@ -12,7 +12,7 @@ Tells you when your pet's bowl needs filling. The bowl stands on a closed, splas
 - **What is left** in percent, and the weight.
 - **Time to refill:** a warning on the receiver when less than 200 g is left. You choose the amount.
 - **A paw is not a meal.** While a pet moves the scale or leans on it, it waits and looks again 2 minutes later.
-- **Nothing to chew within reach.** No cable, and the battery is in the underside, face down.
+- **Nothing to chew within reach.** No cable. The battery is in the underside, face down, behind a bar that needs a screwdriver.
 - **Food and water touch only steel.** Your pet's own bowl stands on a bought stainless steel plate, never on printed plastic.
 - **Spills run off outside.** The top has no open holes, and its deep skirt covers the sides.
 - **Long battery life, and easy charging.** The battery pack snaps out and charges from any USB-A charger with a USB-C cable.
@@ -59,7 +59,7 @@ About **₹2,400** for the electronics and the battery, plus about ₹1,260 for 
 | Stainless steel plate with a rim, about 20 cm across and flat in the middle | 1 | 100 (est.) |
 | Mild or stainless steel strip, 100 × 25 × 5 mm, with four holes | 1 | 60 (est.) |
 | PETG filament, about 850 g, and 10 g of TPU 95A | | 900 (est.) |
-| Screws: M5 × 16 countersunk (2); M4 × 20 pan head with washers (2); M3 × 16 with nuts (2); M3 × 10 pan head (12); M2.5 × 10 countersunk (4); M2.5 × 8 pan head (3) | | 100 (est.) |
+| Screws: M5 × 16 countersunk (2); M4 × 20 pan head with washers (2); M3 × 16 with nuts (2); M3 × 10 pan head (12); M3 × 12 countersunk (1); M2.5 × 10 countersunk (4); M2.5 × 8 pan head (3) | | 100 (est.) |
 | Food-safe neutral-cure silicone, heat-shrink | | 100 (est.) |
 
 You also need a soldering iron, a multimeter, and a drill for the steel strip.
@@ -72,7 +72,7 @@ You also need a soldering iron, a multimeter, and a drill for the steel strip.
 |---|---|---|
 | `top` | 1 | PETG, 5 walls, **100% infill**. 216 mm across, about 520 g: print it overnight |
 | `base` | 1 | PETG, 5 walls, **100% infill**, supports only where the slicer finds an overhang underneath, such as in the button's well. About 260 g |
-| `bay_roof`, `spacer` | 1 each | PETG, 4 walls, 100% infill |
+| `bay_roof`, `spacer`, `pack_lock` | 1 each | PETG, 4 walls, 100% infill |
 | `pack_shell` | 1 | PETG, 4 walls, 30% infill |
 | `pack_cover` | 1 | PETG, 4 walls, 60% infill |
 | `foot_print_14` | 14 | TPU 95A, solid |
@@ -127,13 +127,13 @@ The program loads from the Arduino IDE over USB-C, before you screw the top on. 
 5. Fix the button in its well with a ring of silicone under its edge. Press the radio into its place with the XIAO facing the thin window in the floor, and the HX711 board beside it. Fix both with dabs of silicone. Bend the button's lugs flat.
 6. Run the antenna along the inside of the outer wall, away from the steel strip. Lead the wires through the openings in the walls, and fix them low, so that they do not touch the load cell or the top.
 7. Glue one half of the magnetic contacts into the bay roof and solder its two wires. Lay a bead of silicone on the edge of the battery bay, and screw the roof on with the four M2.5 × 10 screws. This seal keeps water in the bay away from the electronics.
-8. Build the battery pack: cell, charger board and contacts in the shell, then the cover with three screws. **Before you snap it in,** measure at its contacts that plus and minus are where the bay expects them.
+8. Build the battery pack: cell, charger board and contacts in the shell, then the cover with three screws. **Before you snap it in,** measure at its contacts that plus and minus are where the bay expects them. Then turn the lock bar over the corner of the pack and tighten its M3 × 12 screw, so that the bar no longer turns.
 9. Put the top on. Screw it to the load cell's free end with the two M4 × 20 screws and washers. Tighten them gently, without twisting the cell. The top must not touch the base anywhere: push a strip of thick paper through the gap all around.
 10. Fill the two screw holes level with silicone. Then set the steel plate on four dabs of silicone and let it cure for the time on the tube, away from your pet.
 
 ![The underside with the battery pack, the feet and the button's well](docs/images/underside.png)
 
-**To take the pack out,** take the bowl off and turn the scale over. Put a finger into the recess at the pack's end, press the latch toward the pack and lift that end. The pack can't be charged while it is in the scale, and that is on purpose: no charging cable near a pet.
+**To take the pack out,** take the bowl off and turn the scale over. Loosen the screw of the lock bar and turn the bar aside. Put a finger into the recess at the pack's end, press the latch toward the pack and lift that end. The pack can't be charged while it is in the scale, and that is on purpose: no charging cable near a pet.
 
 ## Setting it up
 
@@ -177,10 +177,10 @@ Our estimate is **about a year, and perhaps 20 months at best** from one charge,
 
 ## Limits and cautions
 
-- **Strength.** All of this is simulated, for good solid PETG at 40 °C, and not tested on a print. A 5 kg bowl, 20 mm off the middle, for five years: factor 3.6, sinking 0.2 mm. A 90 kg person stepping on it for a moment: factors from 2.1 (near the edge) to 3.5, and roughly 2.3 for the posts under the front, where the simulation is less exact. The steel strip under the load cell is needed: without it, the plastic slowly gave way. **It is not a step. Do not stand on it.** The screws were not simulated.
+- **Strength.** All of this is simulated, for good solid PETG at 40 °C, and not tested on a print. A 5 kg bowl, 20 mm off the middle, for five years: factor 3.6, sinking 0.2 mm. A 90 kg person stepping on it for a moment: factors from 2.1 (near the edge) to 3.5, and roughly 2.3 for the posts under the front, where the simulation is less exact. The steel strip under the load cell is needed: without it, the plastic slowly gave way. **It is not a step. Do not stand on it.** For the battery pack, the slots in the base that hold it carry a pull of 20 N with a factor of more than 7, and the lock bar a pull of 40 N with a factor of about 2.5. The screws were not simulated.
 - **Before a pet uses it,** lean on it with your hands, then look for cracks and loose parts. Look again every month. Take it away at the first crack, tooth mark or loose foot.
 - **It is not chew-proof.** There is nothing to pull on, but a determined dog can bite printed plastic. Do not leave it with a pet that chews hard things. A swallowed battery, magnet or screw needs a vet at once.
-- **Keep the loose battery pack, its magnets and the small parts away from pets and children.** Do not leave the bay open.
+- **Keep the loose battery pack, its magnets and the small parts away from pets and children.** Always put the lock bar back and tighten its screw. Do not leave the bay open.
 - **Water.** Drips and spills run off outside, and the underside stands 5 mm above the floor. A deeper puddle can reach the electronics. The button and the pack are not sealed against a jet or a bath. Never put it into a sink or dishwasher. If it got wet inside, take the pack out and let it dry open. Wash the bowl, and wipe the steel plate with a damp cloth.
 - **Printed plastic is not food-safe.** Do not take off the steel plate, and do not put food on the top. If the silicone or the plate comes loose, fix it again with food-safe silicone.
 - **Keep it level.** Your pet's bowl can still slide or be pushed off, as it can on the floor. The scale adds about 4 cm of height. Watch whether your pet likes that.
@@ -198,7 +198,7 @@ Our estimate is **about a year, and perhaps 20 months at best** from one charge,
 - Mould the housing in a tough, food-grade plastic, with a pressed steel top. Seal it with gaskets to a tested IP rating, and make the plate removable for washing.
 - Test it with real dogs' and cats' bites, paws and claws, with drops, and with thousands of steps on the edge.
 - Use a load cell with a data sheet, correct for temperature, and coat its joints against water.
-- Lock the battery bay with a screw or a tool, as is usual where children or animals can reach a battery.
+- Give the battery bay a proper door with a captive screw. The lock bar here is only a small printed part.
 - Use one circuit board in place of the XIAO, the HX711 board and the charger board, and a rated connector in place of the magnetic contacts.
 - Learn one pet's habits, and say so when it eats or drinks much less than usual. This needs trials with vets before anybody relies on it.
 - Give each unit its own key at the factory. One shared `LINK_KEY` is only for a prototype. Add an update over the radio.

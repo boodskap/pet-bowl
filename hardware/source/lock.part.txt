@@ -1,0 +1,17 @@
+partdown 3
+part "Pack lock" {
+  material "PETG"
+  color "#5f9ea8"
+  made by print(walls: 4, infill: 100)
+  // Bar that is screwed down over the battery pack.
+  // why: a pet must not get at the battery, also if the pack's own latch lets go
+  sketch plan on xy(0.4 mm) { bar = rect(25 mm, 13 mm, center: [-6 mm, 0], corner: 6.4 mm) }
+  bar = extrude(plan, 4 mm)
+  soft = chamfer(edges(bar.top, bar.sides), 0.6 mm)
+  // Foot that keeps the bar just clear of the pack
+  sketch foot_plan on bar.bottom { foot = circle(d: 10 mm) }
+  foot = extrude(foot_plan, 0.4 mm)
+  screw = hole(bar.top, at: [[0, 0]], d: 3.3 mm, countersink_d: 6.4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(bar.top, at: [-6 mm, 0])
+}
