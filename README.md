@@ -4,6 +4,10 @@ Tells you when your pet's bowl needs filling. The bowl stands on a closed, splas
 
 ![A pet bowl on the scale, with the steel plate between them](docs/images/in_use.png)
 
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
 > [!IMPORTANT]
 > This is a proof of concept that a company can take and [make into a product](#to-make-this-a-product). The program compiles and its calculations are tested on a computer, and the strength has been simulated. Nothing has been printed, wired or run on real boards yet, and no pet has used it. Have someone qualified check the design and the battery wiring before you use it.
 
@@ -111,9 +115,7 @@ Also as [a PDF](docs/wiring.pdf) for printing.
 
 ## Circuit board
 
-![Top and bottom of the circuit board](docs/images/pcb.png)
-
-![The board with the radio boards on it](docs/images/pcb_assembled.png)
+The pictures of the board are [at the top of this page](#pet-bowl-scale).
 
 The board replaces the wiring above and the HX711 board, because the HX711 chip sits on it. The radio boards are the same bought ones, and the program does not change. The pictures of the radio boards are simplified.
 
